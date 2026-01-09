@@ -1,3 +1,4 @@
+import { sequelize } from '../config/database';
 import { Order, User, Organization } from '../models';
 import { OrderCreationAttributes } from '../models/Order';
 
@@ -33,12 +34,27 @@ export class OrderRepository {
     return await Order.create(data);
   }
 
+  async createBulk(data: OrderCreationAttributes[]): Promise<Order[]> {
+    const trx = await sequelize.transaction();
+    try {
+      const orders = await Order.bulkCreate(data, { transaction: trx });
+      await trx.commit();
+      return orders;
+    } catch (error) {
+      await trx.rollback();
+      throw error;
+    }
+  }
+
   async update(id: number, data: Partial<OrderCreationAttributes>): Promise<Order | null> {
-    const order = await this.findById(id);
+    const trx = await sequelize.transaction();
+
+    const order = await Order.findOne({ where: { id }, transaction: trx });
     if (!order) {
       return null;
     }
-    await order.update(data);
+    await order.update(data, { transaction: trx });
+    await trx.commit();
     return order;
   }
 
@@ -61,4 +77,3 @@ export class OrderRepository {
     return org !== null;
   }
 }
-

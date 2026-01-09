@@ -4,7 +4,8 @@
   "description": "RESTful API service with Node.js, TypeScript, Express, and MySQL",
   "main": "dist/index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsc && node --watch dist/index.js",
+    "dev:tsx": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
     "test": "vitest",

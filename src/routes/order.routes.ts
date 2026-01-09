@@ -95,6 +95,43 @@ router.post('/', invalidateCacheMiddleware('orders'), controller.create);
 
 /**
  * @swagger
+ * /api/orders/bulk:
+ *   post:
+ *     summary: Create multiple orders
+ *     tags: [Orders]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: array
+ *             items:
+ *               type: object
+ *               required:
+ *                 - orderDate
+ *                 - totalAmount
+ *                 - userId
+ *                 - organizationId
+ *               properties:
+ *                 orderDate:
+ *                   type: string
+ *                   format: date-time
+ *                 totalAmount:
+ *                   type: number
+ *                 userId:
+ *                   type: integer
+ *                 organizationId:
+ *                   type: integer
+ *     responses:
+ *       201:
+ *         description: Orders created
+ *       400:
+ *         description: Validation error
+ */
+router.post('/bulk', invalidateCacheMiddleware('orders'), controller.createBulk);
+
+/**
+ * @swagger
  * /api/orders/{id}:
  *   put:
  *     summary: Update an order
@@ -140,4 +177,3 @@ router.put('/:id', invalidateCacheMiddleware('orders'), controller.update);
 router.delete('/:id', invalidateCacheMiddleware('orders'), controller.delete);
 
 export default router;
-

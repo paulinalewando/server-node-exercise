@@ -10,7 +10,7 @@ export class OrderController {
   getAll = async (req: Request, res: Response, next: NextFunction) => {
     try {
       logger.debug('Request headers:', req.headers);
-      
+
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 10;
 
@@ -24,7 +24,7 @@ export class OrderController {
   getById = async (req: Request, res: Response, next: NextFunction) => {
     try {
       logger.debug('Request headers:', req.headers);
-      
+
       const id = parseInt(req.params.id);
       const order = await this.service.getByIdWithRelations(id);
 
@@ -41,7 +41,7 @@ export class OrderController {
   create = async (req: Request, res: Response, next: NextFunction) => {
     try {
       logger.debug('Request headers:', req.headers);
-      
+
       const dto: CreateOrderDTO = req.body;
       const order = await this.service.create(dto);
 
@@ -51,10 +51,23 @@ export class OrderController {
     }
   };
 
+  createBulk = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      logger.debug('Request headers:', req.headers);
+
+      const dto: CreateOrderDTO[] = req.body;
+      const orders = await this.service.createBulk(dto);
+
+      res.status(201).json(orders);
+    } catch (error) {
+      next(error);
+    }
+  };
+
   update = async (req: Request, res: Response, next: NextFunction) => {
     try {
       logger.debug('Request headers:', req.headers);
-      
+
       const id = parseInt(req.params.id);
       const dto: UpdateOrderDTO = req.body;
       const order = await this.service.update(id, dto);
@@ -72,7 +85,7 @@ export class OrderController {
   delete = async (req: Request, res: Response, next: NextFunction) => {
     try {
       logger.debug('Request headers:', req.headers);
-      
+
       const id = parseInt(req.params.id);
       const deleted = await this.service.delete(id);
 
@@ -86,4 +99,3 @@ export class OrderController {
     }
   };
 }
-

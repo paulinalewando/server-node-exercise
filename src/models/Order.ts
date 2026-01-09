@@ -1,7 +1,7 @@
 import { Model, DataTypes, Optional } from 'sequelize';
 import { sequelize } from '../config/database';
-import { User } from './User';
-import { Organization } from './Organization';
+import type { User } from './User';
+import type { Organization } from './Organization';
 
 export interface OrderAttributes {
   id: number;
